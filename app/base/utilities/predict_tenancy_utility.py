@@ -4,9 +4,18 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 
+MODEL = None
+
 def load_model():
-    model_path = Path(__file__).parent.parent.parent.parent / 'stacked_housing_model.joblib'
-    return joblib.load(model_path)
+    global MODEL
+    if MODEL is None:
+        model_path = Path(__file__).parent.parent.parent.parent / 'stacked_housing_model.joblib'
+        MODEL = joblib.load(model_path)
+    return MODEL
+
+def reload_model(model_path):
+    global MODEL
+    MODEL = joblib.load(model_path)
 
 def predict_tenancy_scores(profile_data, all_tenancies):
     all_tenancies = list(all_tenancies.values())
